@@ -8,6 +8,7 @@
 | `list/*.list` | 自定义规则 |
 | `scripts/generate.py` | 配置生成器 |
 | `scripts/node-flags.js` | JS 节点国旗补全 |
+| `overrides/xhttp-receive-window.js` | 独立的 XHTTP 接收窗口覆写，手写，不由生成器产出 |
 | `tests/test_config.py` | 配置与生成行为测试 |
 | `.github/workflows/generate.yml` | 自动校验、生成和提交 |
 | `output/common.yaml` | 公共配置，供查看或合并，不含节点 |
@@ -20,7 +21,7 @@
 | `output/main.ini`、`output/GeneralClashConfig.yml` | Subconverter 入口及基础模板 |
 | `archive/` | 历史配置、测试模板、PAC 和参考文件，不参与构建，见[归档索引](../archive/README.md) |
 
-日常修改 `source.yaml` 和 `list/`，然后重新生成 `output/`，不要直接修改产物。构建逻辑、测试和说明分别放在 `scripts/`、`tests/`、`docs/`。
+日常修改 `source.yaml` 和 `list/`，然后重新生成 `output/`，不要直接修改产物。构建逻辑、测试和说明分别放在 `scripts/`、`tests/`、`docs/`。与分流无关、直接供客户端引用的手写覆写放在 `overrides/`，直接编辑。
 
 `output/override.js` 与 `PosvdM_rules.js` 内容相同，供使用旧链接的客户端继续更新。Clash Party 用导入 URL 的文件名作为覆写标题；要改为 `PosvdM_rules.js`，可编辑客户端条目名称，或用新链接重新导入。
 
@@ -127,6 +128,17 @@ JS 根据 `node_flags` 别名表为节点名称补国旗，支持中文、英文
 处理范围包括 `proxies` 和未设置筛选或名称覆写的 inline provider。带 `filter`、`exclude-filter` 或名称覆写的 inline provider 保留原名，避免影响内核后续处理。远程、文件 provider 由内核加载，JS 不下载或改名。参见 [Mihomo 代理集合文档](https://wiki.metacubex.one/config/proxy-providers/)。
 
 更新 JS 覆写并重新应用后生效，改名的节点可能需重新选择。此功能不改变分流策略，Stash 静态覆写和 Subconverter 不提供国旗补全。
+
+## XHTTP 接收窗口
+
+`overrides/xhttp-receive-window.js` 给 `network: xhttp` 的节点写入 `xhttp-opts.max-receive-buffer-per-stream`，值由文件开头的 `MAX_RECEIVE_BUFFER_PER_STREAM` 常量决定，当前为 32 MiB。该字段对应 Mihomo HTTP/2 传输的 `MaxReceiveBufferPerStream`，即客户端发送的 `SETTINGS_INITIAL_WINDOW_SIZE`；窗口属于客户端，服务端配置无法更改。参见 [MetaCubeX/mihomo#3331](https://github.com/MetaCubeX/mihomo/pull/3331)。
+
+- 节点已有该字段时保留原值，包括显式的 `0`（恢复内核默认值）。
+- 不处理 `download-settings`：其中未写该字段时，内核沿用上层的值。
+- 处理范围为 `proxies` 和 inline provider 的 `payload`。远程和文件 provider 由内核加载，JS 看不到其中的节点；provider 的 `override` 也不支持 `xhttp-opts`。
+- 直接修改并返回传入的配置，重复执行结果不变，可与其他覆写按任意顺序叠加。
+
+`tests/test_config.py` 的 `test_xhttp_receive_window_override` 覆盖以上行为。
 
 ## 自动构建
 

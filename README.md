@@ -43,6 +43,21 @@ https://raw.githubusercontent.com/PosvdM/Clash-rules/main/output/PosvdM_rules_si
 
 > YAML 不含节点，需补入 `proxies` 或 `proxy-providers`。仅 JS 覆写补全国旗。
 
+### XHTTP 接收窗口
+
+为 XHTTP 节点设置 HTTP/2 每流接收窗口 `max-receive-buffer-per-stream`，默认 32 MiB。Mihomo 默认窗口为 4 MiB，单连接下载速度约为 4 MiB ÷ RTT，延迟高的线路会受此限制。
+
+```text
+https://raw.githubusercontent.com/PosvdM/Clash-rules/main/overrides/xhttp-receive-window.js
+```
+
+此覆写不修改分流，可与上述覆写或订阅自带的规则同时使用。
+
+- 需要 Mihomo Alpha `5807ee0` 或更新的内核；旧内核忽略该字段。
+- 仅对 HTTP/2 生效，HTTP/1.1 和 HTTP/3 不受影响。
+- 订阅中已设置该字段的节点保留原值。
+- 窗口越大，占用内存越多，满载时延迟也可能升高。
+
 ## Stash
 
 ```text

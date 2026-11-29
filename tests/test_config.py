@@ -527,4 +527,34 @@ process.stdout.write(JSON.stringify(result));
         for name, text in second.items():
             self.assertEqual(gen.strip_stamp(text), files[name])
 
+    def test_xhttp_receive_window_override(self):
+        program = """
+const fs=require('fs'),vm=require('vm');
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('overrides/xhttp-receive-window.js','utf8'),ctx);
+const node=(name,extra)=>({name,type:'vless',server:'example.org',...extra});
+const input={proxies:[
+ node('plain',{network:'xhttp','xhttp-opts':{path:'/'}}),
+ node('no-opts',{network:'xhttp'}),
+ node('custom',{network:'xhttp','xhttp-opts':{'max-receive-buffer-per-stream':8388608}}),
+ node('zero',{network:'xhttp','xhttp-opts':{'max-receive-buffer-per-stream':0}}),
+ node('tcp',{network:'tcp'})],
+ 'proxy-providers':{
+ inline:{type:'inline',payload:[node('inline',{network:'xhttp'})]},
+ remote:{type:'http',url:'https://example.org/sub'}}};
+const result=ctx.main(input);
+process.stdout.write(JSON.stringify([result, ctx.main(result)]));
+"""
+        first, second = json.loads(subprocess.check_output(['node', '-e', program], cwd=ROOT))
+        self.assertEqual(first, second)
+        window = 32 << 20
+        opts = {p['name']: p.get('xhttp-opts') for p in first['proxies']}
+        self.assertEqual(opts['plain'], {'path': '/', 'max-receive-buffer-per-stream': window})
+        self.assertEqual(opts['no-opts'], {'max-receive-buffer-per-stream': window})
+        self.assertEqual(opts['custom'], {'max-receive-buffer-per-stream': 8388608})
+        self.assertEqual(opts['zero'], {'max-receive-buffer-per-stream': 0})
+        self.assertIsNone(opts['tcp'])
+        providers = first['proxy-providers']
+        self.assertEqual(providers['inline']['payload'][0]['xhttp-opts'], {'max-receive-buffer-per-stream': window})
+        self.assertEqual(providers['remote'], {'type': 'http', 'url': 'https://example.org/sub'})
+
 if __name__ == '__main__': unittest.main()
