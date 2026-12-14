@@ -83,6 +83,9 @@ DOMAIN-SUFFIX,cosersilo.com
 DOMAIN-SUFFIX,vndb.org
 DOMAIN-SUFFIX,ymgal.games
 
+# Eden
+DOMAIN-SUFFIX,eden-emu.dev
+
 # Patreon
 DOMAIN-SUFFIX,patreon.com
 DOMAIN-SUFFIX,patreonusercontent.com
