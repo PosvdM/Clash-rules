@@ -33,6 +33,7 @@
 | --- | --- |
 | [ai.list](../list/ai.list) | AI 服务 |
 | [proxy.list](../list/proxy.list) | 代理访问 |
+| [APNs.list](../list/APNs.list) | Apple 推送通知走代理，须排在 Sukka `apple_services` 之前 |
 | [direct.list](../list/direct.list) | 直连 |
 | [SteamDownload.list](../list/SteamDownload.list) | Steam 下载直连 |
 | [bulk.list](../list/bulk.list) | 大宗流量 |

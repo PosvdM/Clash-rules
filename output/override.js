@@ -1,5 +1,5 @@
 // Generated from source.yaml; Clash Party / FlClash override.
-// Updated: 2026-11-19 00:37 +08:00
+// Updated: 2026-12-15 19:32 +08:00
 const policy = {
   "dns": {
     "enable": true,
@@ -417,6 +417,22 @@ const policy = {
       "path": "./ruleset/posvdm/local_proxy.txt",
       "interval": 86400
     },
+    "local_APNs_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/PosvdM/Clash-rules/main/output/rules/local_APNs_non_ip.txt",
+      "path": "./ruleset/posvdm/local_APNs_non_ip.txt",
+      "interval": 86400
+    },
+    "local_APNs_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://raw.githubusercontent.com/PosvdM/Clash-rules/main/output/rules/local_APNs_ip.txt",
+      "path": "./ruleset/posvdm/local_APNs_ip.txt",
+      "interval": 86400
+    },
     "local_bulk": {
       "type": "http",
       "behavior": "classical",
@@ -637,6 +653,8 @@ const policy = {
     "RULE-SET,local_anthropic_non_ip,✨ 人工智能",
     "RULE-SET,local_anthropic_ip,✨ 人工智能,no-resolve",
     "RULE-SET,local_proxy,🚀 节点选择",
+    "RULE-SET,local_APNs_non_ip,🚀 节点选择",
+    "RULE-SET,local_APNs_ip,🚀 节点选择,no-resolve",
     "RULE-SET,local_bulk,📦 大宗流量",
     "RULE-SET,local_sexy,🥵 不可以涩涩",
     "RULE-SET,local_final,🐟 漏网之鱼",

@@ -110,6 +110,9 @@ rulesets:
 - id: local_proxy
   group: 🚀 节点选择
   file: list/proxy.list
+- id: local_APNs
+  group: 🚀 节点选择
+  file: list/APNs.list
 - id: local_bulk
   group: 📦 大宗流量
   file: list/bulk.list
