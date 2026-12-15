@@ -3,8 +3,11 @@
 # 本列表须排在 Sukka apple_services 之前，否则 *.push.apple.com 会先匹配到直连。
 # 规则来源：https://stash.wiki/faq/ios-push-notifications
 DOMAIN-SUFFIX,push.apple.com
-DOMAIN-SUFFIX,akadns.net
 DOMAIN-KEYWORD,apple.com.edgekey.net
+# APNs 接入域名在 Akamai GTM 上的 CNAME，如 1.courier-push-apple.com.akadns.net、
+# apac-asia-courier-4.push-apple.com.akadns.net。只匹配这两个后缀，避免整个 akadns.net 走代理。
+DOMAIN-SUFFIX,courier-push-apple.com.akadns.net
+DOMAIN-SUFFIX,push-apple.com.akadns.net
 
 # Apple 官方列出的 APNs 网络范围：https://support.apple.com/102266
 IP-CIDR,17.249.0.0/16
