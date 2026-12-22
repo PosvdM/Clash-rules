@@ -15,6 +15,10 @@ DOMAIN-SUFFIX,nexip.cc
 # 3x-ui
 DOMAIN-SUFFIX,sanaei.dev
 
+# Pi
+DOMAIN-SUFFIX,pi.dev
+DOMAIN-SUFFIX,earendil.com
+
 # IPcheck
 DOMAIN-SUFFIX,ping0.cc
 DOMAIN-SUFFIX,scamalytics.com
@@ -107,8 +111,6 @@ DOMAIN-SUFFIX,plasma.org
 DOMAIN-SUFFIX,plasma-one.tech
 
 DOMAIN-SUFFIX,ether.fi
-
-DOMAIN-SUFFIX,pi.dev
 
 DOMAIN,anti-ad.net
 
