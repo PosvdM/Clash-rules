@@ -18,6 +18,7 @@ DOMAIN-SUFFIX,sanaei.dev
 # Pi
 DOMAIN-SUFFIX,pi.dev
 DOMAIN-SUFFIX,earendil.com
+DOMAIN-SUFFIX,rdtun.com
 
 # IPcheck
 DOMAIN-SUFFIX,ping0.cc
